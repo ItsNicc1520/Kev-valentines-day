@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forever</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+    <source src="assets/music/song.m4a" type="audio/mpeg">
+</audio>
+
+    <div class="stars"></div>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="headline">Nouvelle</h1>
+            <p class="sub-headline">My High School Sweetheart. My Fiancé. My Wifey.</p>
+            <div class="scroll-down">↓</div>
+        </div>
+    </header>
+
+    <section class="counter-banner">
+        <p>Together since March 14, 2020</p>
+        <h2 id="days-counter">0 Days</h2>
+        <p>...and I love you more every single one of them.</p>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Our Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item left">
+                <div class="content">
+                    <h3>Grade 10</h3>
+                    <p>The Spark. Where two high school kids found each other.</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="content">
+                    <h3>March 14, 2020</h3>
+                    <p>Matric Year. The day we made it official. 💙</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="content">
+                    <h3>The Upgrade</h3>
+                    <p>From Girlfriend to Fiancé. The easiest "Yes" of my life.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<section class="container">
+        <h2 class="section-title">Things I Love About You</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="icon">👀</div>
+                <h3>Your Eyes</h3>
+                <p>
+                    I love how I disappear staring in your eyes. I love how they remind me of a never-ending poem. 
+                    <br><br>
+                    But I also love how I can see my death and demise in them when I push all your buttons. 💀
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">✨</div>
+                <h3>Your Smile</h3>
+                <p>
+                    Your smile could light up a room (Coz you brush with Colgate 🤞🏻). 
+                    It cures any issue I have.
+                    <br><br>
+                    But seriously, I feel I'm going to lose a finger the next time you bite me. 🦷
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">✋</div>
+                <h3>Your Hands</h3>
+                <p>
+                    I love how you paid half price for them because you bought them in the children's section. 👶
+                    <br><br>
+                    I love how they calm me down, but I also love how they cause physical damage when you smack the sh*t outta me.
+                </p>
+            </div>
+        </div>
+    </section>
+    <section class="container gallery-section">
+        <h2 class="section-title">Us Through The Years</h2>
+        <div class="gallery-grid">
+            <img src="assets/images/pic1.jpeg" alt="Us" class="photo">
+            <img src="assets/images/pic2.jpeg" alt="Us" class="photo">
+            <img src="assets/images/pic3.jpeg" alt="Us" class="photo">
+            <img src="assets/images/pic4.jpeg" alt="Us" class="photo">
+            <img src="assets/images/pic5.jpeg" alt="Us" class="photo">
+            <img src="assets/images/pic6.jpeg" alt="Us" class="photo">
+        </div>
+    </section>
+
+    <section class="container message-section">
+        <div class="message-card">
+            <h2>To My Wifey 💌</h2>
+            <p>
+                Even tho I may not be here with you at this point in time, just know that like the love of God, my love for you knows no distance.
+            </p>
+            <br>
+            <p>
+                A lot of people get bored, tired and sick of their partner as time goes on, yet daily, I fall deeper and deeper in love with you. 
+                I know I annoy you with no boundaries, but I am proud to be the thorn in your side. 
+                Just like Paul's, you can't get rid of me, but God's grace is sufficient for you. 😁❤️
+            </p>
+        </div>
+    </section>
+
+    <section class="final-ask">
+        <h2>You still haven't answered my question eh... 👀</h2>
+        <p class="big-question">Will you be my Valentine?</p>
+        <div class="buttons">
+            <button class="yes-btn" onclick="celebrate()">YES! 💙</button>
+            <button class="no-btn" id="noBtn" onmouseover="moveNoButton()">No</button>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Check Login
+        if(sessionStorage.getItem('access') !== 'granted') {
+            window.location.href = 'index.html';
+        }
+        
+        // Animations
+        ScrollReveal().reveal('.timeline-item', { interval: 200, distance: '50px', origin: 'bottom' });
+        ScrollReveal().reveal('.photo', { interval: 100, scale: 0.9 });
+        ScrollReveal().reveal('.message-card', { duration: 2000, distance: '100px', origin: 'bottom' });
+
+        // Start Music
+        window.addEventListener('click', () => {
+            const audio = document.getElementById('bg-music');
+            if(audio.paused) {
+                audio.volume = 0.5;
+                audio.play();
+            }
+        });
+    </script>
+</body>
+</html>
